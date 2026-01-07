@@ -1,0 +1,315 @@
+:root {
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --border: #e3e6ea;
+  --muted: #6b7280;
+}
+
+/* ---------- Global ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: #111827;
+  overflow: hidden;
+}
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+/* ---------- Upload view ---------- */
+
+.upload {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.uploadCard {
+  width: min(720px, 100%);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.uploadCard h1 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.muted {
+  color: var(--muted);
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+
+.fileRow {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.fileLabel {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.errorBox {
+  margin-top: 12px;
+  white-space: pre-wrap;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #9f1239;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+}
+
+.hint {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- App layout ---------- */
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  flex: 0 0 320px;
+  width: 320px;
+  min-width: 260px;
+  height: 100vh;
+
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden; /* header fixed, list scrolls */
+}
+
+.sidebarHeader {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebarTitle {
+  font-weight: 600;
+}
+
+.sidebarSearch {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #fff;
+  outline: none;
+  font-size: 13px;
+}
+
+.sidebarSearch:focus {
+  border-color: #c7d2fe;
+  box-shadow: 0 0 0 3px rgba(199, 210, 254, 0.6);
+}
+
+.sidebarList {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.sidebarEmpty {
+  padding: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Conversation rows */
+.conversation {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  padding: 12px 14px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  min-width: 0; /* REQUIRED: enables ellipsis inside */
+}
+
+.conversation:hover {
+  background: #f3f4f6;
+}
+
+.conversation.active {
+  background: #eef2ff;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 14px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.subtitle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ---------- Chat ---------- */
+
+.chat {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  background: var(--panel);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.participants {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+
+  /* just in case participant list is long */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.messages {
+  flex: 1;
+  padding: 14px;
+  overflow-y: auto;
+  overflow-x: hidden; /* prevents horizontal scroll */
+  background: #eef0f3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  min-width: 0;
+}
+
+/* Each message block */
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: min(72%, 680px);
+  min-width: 0;
+}
+
+.message.mine {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.message.theirs {
+  align-self: flex-start;
+}
+
+/* Username + timestamp row */
+.metaRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  min-width: 0;
+}
+
+.sender {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.timestamp {
+  margin-left: auto; /* pushes timestamp to right, like Discord */
+  font-size: 11px;
+  color: #9ca3af;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Message bubble */
+.bubble {
+  background: var(--panel);
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  display: inline-block;
+
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.message.mine .bubble {
+  background: #dcfce7;
+  border-color: #bbf7d0;
+}
+
+/* Empty state */
+.empty {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
